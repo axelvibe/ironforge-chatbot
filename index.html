@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronForge Components — parts assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <header class="topbar">
+        <div class="topbar-brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <rect x="2" y="2" width="28" height="28" rx="4" stroke="#F59E0B" stroke-width="2"/>
+                    <path d="M8 24V12l8-6 8 6v12" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="13" y="18" width="6" height="6" fill="#F59E0B" opacity="0.3"/>
+                    <circle cx="16" cy="14" r="2" fill="#F59E0B"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="brand-name">IronForge Components</h1>
+                <span class="brand-tag">Parts &amp; Supply Assistant</span>
+            </div>
+        </div>
+        <div class="topbar-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Live</span>
+        </div>
+    </header>
+
+    <main class="chat-main" id="chatMain">
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="4" y="4" width="40" height="40" rx="6" stroke="#F59E0B" stroke-width="2" opacity="0.3"/>
+                    <path d="M14 36V20l10-8 10 8v16" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="24" cy="22" r="3" fill="#F59E0B"/>
+                    <rect x="20" y="28" width="8" height="8" rx="1" fill="#F59E0B" opacity="0.2"/>
+                </svg>
+            </div>
+            <h2>IronForge Parts Assistant</h2>
+            <p>Ask about parts, prices, stock, lead times, or anything else. I have live access to our parts catalogue and UK carbon intensity data.</p>
+            <div class="quick-prompts">
+                <button class="prompt-btn" data-msg="What M10 bolts do you have in stock?">M10 bolts in stock?</button>
+                <button class="prompt-btn" data-msg="How much is the CNC Machined Bracket?">CNC Bracket price</button>
+                <button class="prompt-btn" data-msg="Do you have any bearings on special offer?">Special offers</button>
+                <button class="prompt-btn" data-msg="What is the current UK carbon intensity?">Carbon intensity</button>
+                <button class="prompt-btn" data-msg="Can I order pizza?">Off-topic test</button>
+            </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="typing-indicator" id="typingIndicator" style="display:none;">
+            <div class="typing-avatar">IF</div>
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+    </main>
+
+    <div class="input-bar">
+        <div class="input-wrap">
+            <textarea id="userInput" rows="1" placeholder="Ask about parts, prices, stock..."></textarea>
+            <button id="sendBtn" class="send-btn" title="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/></svg>
+            </button>
+        </div>
+        <div class="input-footer">
+            <span>AI-powered assistant &middot; Data fetched live from Google Sheets &middot; Carbon intensity via UK Grid</span>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
